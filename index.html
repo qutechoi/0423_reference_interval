@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Interval Studio — CLSI EP28-A3c</title>
+  <meta name="description" content="CLSI EP28-A3c 가이드라인에 따라 참고구간을 수립·검증하는 분석 도구" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 18L9 12L13 16L21 6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 6H21V12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Reference Interval Studio</div>
+        <div class="brand-sub">CLSI EP28-A3c · Clinical Laboratory Reference Intervals</div>
+      </div>
+    </div>
+    <nav class="site-nav">
+      <a href="#about" class="nav-link">가이드</a>
+      <a href="https://clsi.org/standards/products/method-evaluation/documents/ep28/" target="_blank" rel="noopener" class="nav-link">CLSI EP28 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">CLSI EP28-A3c · Third Edition</p>
+          <h1 class="hero-title">
+            임상검사실<br>
+            <em>참고구간</em>의 수립·검증
+          </h1>
+          <p class="hero-desc">
+            직접법(건강한 참고개체)과 간접법(환자 결과 활용) 모두를 지원하며,
+            20명 소표본 이항검정 기반 검증까지 한 번에.
+            엑셀·PDF·직접 입력 어떤 데이터든 분석할 수 있습니다.
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">120<span>+</span></div>
+              <div class="stat-label">비모수 최소 표본</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <div class="stat-num">95<span>%</span></div>
+              <div class="stat-label">중심 구간</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <div class="stat-num">90<span>%</span></div>
+              <div class="stat-label">신뢰구간</div>
+            </div>
+          </div>
+          <a href="#workflow" class="btn btn-primary">분석 시작하기
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <aside class="hero-aside">
+          <div class="aside-card">
+            <div class="aside-caption">Guideline</div>
+            <blockquote class="aside-quote">
+              "The best means to establish a reference interval is to collect samples from a sufficient number of qualified reference individuals to yield a minimum of 120 samples for analysis, by nonparametric means."
+            </blockquote>
+            <div class="aside-cite">— CLSI EP28-A3c, §2 Introduction</div>
+          </div>
+          <div class="aside-card aside-card-accent">
+            <div class="aside-caption">Verification</div>
+            <p class="aside-text">
+              기존에 수립된 RI는 <strong>최소 20명</strong>의 검체로 이항검정을 통해 검증할 수 있습니다. 검증 실패 시 추가 20명을 수집하거나 자체 RI 재수립이 권장됩니다.
+            </p>
+            <div class="aside-cite">— §11 Validation</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow" class="workflow">
+    <div class="container">
+
+      <!-- STEP 1: Method -->
+      <section class="step" id="step-method">
+        <header class="step-header">
+          <div class="step-number">01</div>
+          <div>
+            <h2 class="step-title">분석 방법 선택</h2>
+            <p class="step-subtitle">수행할 작업을 고르면 이후 단계가 자동 구성됩니다.</p>
+          </div>
+        </header>
+
+        <div class="method-grid">
+          <label class="method-card" data-method="direct">
+            <input type="radio" name="method" value="direct" checked>
+            <div class="method-icon">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="16" cy="11" r="5"/>
+                <path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/>
+              </svg>
+            </div>
+            <div class="method-tag">Direct · 수립</div>
+            <h3 class="method-title">직접법</h3>
+            <p class="method-desc">
+              건강한 참고개체로부터 검체를 수집해 참고구간을 <em>새로 수립</em>합니다.
+              비모수법은 120명 이상이 권장되며, 부족할 경우 로버스트법을 사용합니다.
+            </p>
+            <ul class="method-meta">
+              <li>비모수 2.5 / 97.5 백분위수</li>
+              <li>이상치: Tukey · Dixon · Horn</li>
+              <li>90% 신뢰구간 (Reed-Wu)</li>
+            </ul>
+          </label>
+
+          <label class="method-card" data-method="indirect">
+            <input type="radio" name="method" value="indirect">
+            <div class="method-icon">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M4 24 L10 14 L15 19 L22 9 L28 15"/>
+                <circle cx="10" cy="14" r="1.5" fill="currentColor"/>
+                <circle cx="15" cy="19" r="1.5" fill="currentColor"/>
+                <circle cx="22" cy="9" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="method-tag">Indirect · 수립</div>
+            <h3 class="method-title">간접법</h3>
+            <p class="method-desc">
+              일상 검사로 누적된 환자 결과에서 건강한 분포를 <em>추정</em>합니다.
+              Hoffmann 방식의 정규분포 적합과 반복적 이상치 제거를 사용합니다.
+            </p>
+            <ul class="method-meta">
+              <li>혼합 분포 내 건강 성분 추출</li>
+              <li>반복적 극단값 절단 (Bhattacharya 유사)</li>
+              <li>로그 변환 자동 적용 (왜도 기반)</li>
+            </ul>
+          </label>
+
+          <label class="method-card" data-method="verify">
+            <input type="radio" name="method" value="verify">
+            <div class="method-icon">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M6 16 L13 23 L26 9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="method-tag">Verification · 검증</div>
+            <h3 class="method-title">참고구간 검증</h3>
+            <p class="method-desc">
+              기존에 알려진 참고구간을 <em>소표본(20명)</em>으로 검증합니다.
+              범위를 벗어난 개체가 2명 이하이면 검증 통과(이항검정).
+            </p>
+            <ul class="method-meta">
+              <li>n = 20 이항검정</li>
+              <li>n ≥ 60 대표본 검증 지원</li>
+              <li>Pass / Caution / Fail 판정</li>
+            </ul>
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 2: Data Input -->
+      <section class="step" id="step-input">
+        <header class="step-header">
+          <div class="step-number">02</div>
+          <div>
+            <h2 class="step-title">데이터 입력</h2>
+            <p class="step-subtitle">파일 업로드, 직접 입력, 예시 데이터 중 선택하세요.</p>
+          </div>
+        </header>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="file" role="tab">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 2v12h10V5L10 2H3z" stroke-linejoin="round"/>
+              <path d="M10 2v3h3"/>
+            </svg>
+            파일 업로드
+          </button>
+          <button class="tab" data-tab="manual" role="tab">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2l2 2-8 8H4v-2l8-8z" stroke-linejoin="round"/>
+            </svg>
+            직접 입력
+          </button>
+          <button class="tab" data-tab="sample" role="tab">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            예시 데이터
+          </button>
+        </div>
+
+        <div class="tab-panels">
+
+          <!-- File upload panel -->
+          <div class="tab-panel active" data-panel="file">
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf,.txt" hidden>
+              <div class="upload-icon">
+                <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M20 27V9M14 15l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7 27v4a2 2 0 002 2h22a2 2 0 002-2v-4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="upload-text">
+                <div class="upload-primary">파일을 드래그하거나 <u>클릭해서 선택</u></div>
+                <div class="upload-secondary">지원 형식: .xlsx · .xls · .csv · .pdf · .txt</div>
+              </div>
+            </div>
+
+            <div class="file-info" id="fileInfo" hidden>
+              <div class="file-chip">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M3 2v12h10V5L10 2H3z" stroke-linejoin="round"/>
+                </svg>
+                <span id="fileName"></span>
+                <button class="chip-remove" id="fileRemove" aria-label="파일 제거">×</button>
+              </div>
+              <div class="column-mapper" id="columnMapper" hidden>
+                <div class="mapper-title">컬럼 매핑</div>
+                <div class="mapper-grid">
+                  <label class="mapper-field">
+                    <span>측정값 <em>*</em></span>
+                    <select id="colValue"></select>
+                  </label>
+                  <label class="mapper-field">
+                    <span>성별</span>
+                    <select id="colSex"><option value="">(없음)</option></select>
+                  </label>
+                  <label class="mapper-field">
+                    <span>연령</span>
+                    <select id="colAge"><option value="">(없음)</option></select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual entry -->
+          <div class="tab-panel" data-panel="manual">
+            <div class="manual-wrap">
+              <label class="manual-label" for="manualInput">측정값 입력</label>
+              <p class="manual-help">한 줄에 하나의 값, 또는 쉼표·공백으로 구분. 성별·연령이 필요하면 "값, 성별, 연령" 형식 (예: <code>95, M, 34</code>).</p>
+              <textarea id="manualInput" rows="10" placeholder="92&#10;88&#10;95&#10;101&#10;84&#10;..."></textarea>
+              <div class="manual-meta">
+                <span id="manualCount">0개 값</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample data -->
+          <div class="tab-panel" data-panel="sample">
+            <div class="sample-grid">
+              <button class="sample-card" data-sample="glucose">
+                <div class="sample-title">공복 혈당 (Glucose)</div>
+                <div class="sample-desc">n = 135 · 성인, 정상 참고개체 시뮬레이션</div>
+                <div class="sample-range">65–110 mg/dL 부근</div>
+              </button>
+              <button class="sample-card" data-sample="creatinine">
+                <div class="sample-title">크레아티닌 (Creatinine)</div>
+                <div class="sample-desc">n = 128 · 성별·연령 포함, 로그-정규</div>
+                <div class="sample-range">0.6–1.3 mg/dL 부근</div>
+              </button>
+              <button class="sample-card" data-sample="alt-mixed">
+                <div class="sample-title">ALT (간접법용)</div>
+                <div class="sample-desc">n = 800 · 건강·비건강 혼합, 환자 DB 가정</div>
+                <div class="sample-range">치우친 분포, 극단치 포함</div>
+              </button>
+              <button class="sample-card" data-sample="verify-20">
+                <div class="sample-title">TSH 검증 (n=20)</div>
+                <div class="sample-desc">기존 RI: 0.4 – 4.0 mU/L 검증용</div>
+                <div class="sample-range">소표본 이항검정 시나리오</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Configuration -->
+      <section class="step" id="step-config">
+        <header class="step-header">
+          <div class="step-number">03</div>
+          <div>
+            <h2 class="step-title">분석 설정</h2>
+            <p class="step-subtitle">기본값은 CLSI EP28-A3c 권장안을 따릅니다.</p>
+          </div>
+        </header>
+
+        <div class="config-grid">
+          <div class="config-card">
+            <div class="config-label">분석 단위</div>
+            <input type="text" id="analyteName" placeholder="예: Glucose, ALT, TSH" class="config-input">
+            <label class="inline-field">
+              <span>단위</span>
+              <input type="text" id="analyteUnit" placeholder="mg/dL" class="config-input-sm">
+            </label>
+          </div>
+
+          <div class="config-card">
+            <div class="config-label">통계 방법</div>
+            <div class="segmented" data-field="distribution">
+              <label><input type="radio" name="distribution" value="auto" checked><span>자동</span></label>
+              <label><input type="radio" name="distribution" value="nonparametric"><span>비모수</span></label>
+              <label><input type="radio" name="distribution" value="robust"><span>로버스트</span></label>
+              <label><input type="radio" name="distribution" value="parametric"><span>모수</span></label>
+            </div>
+            <p class="config-hint">자동: n≥120 비모수, n&lt;120 로버스트.</p>
+          </div>
+
+          <div class="config-card">
+            <div class="config-label">이상치 제거</div>
+            <div class="segmented" data-field="outlier">
+              <label><input type="radio" name="outlier" value="tukey" checked><span>Tukey</span></label>
+              <label><input type="radio" name="outlier" value="dixon"><span>Dixon</span></label>
+              <label><input type="radio" name="outlier" value="horn"><span>Horn</span></label>
+              <label><input type="radio" name="outlier" value="none"><span>없음</span></label>
+            </div>
+            <p class="config-hint">Tukey(1.5·IQR)가 일반적. Dixon은 소표본에 유리.</p>
+          </div>
+
+          <div class="config-card">
+            <div class="config-label">분할 (Partitioning)</div>
+            <label class="toggle">
+              <input type="checkbox" id="partitionEnable">
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">성별·연령대별 자동 검토</span>
+            </label>
+            <p class="config-hint">Harris-Boyd 기준으로 분할 필요성을 평가합니다.</p>
+          </div>
+
+          <div class="config-card config-verify" id="verifyConfig" hidden>
+            <div class="config-label">검증용 기존 RI</div>
+            <div class="range-inputs">
+              <label class="inline-field">
+                <span>하한</span>
+                <input type="number" step="any" id="priorLower" class="config-input-sm" placeholder="0.4">
+              </label>
+              <label class="inline-field">
+                <span>상한</span>
+                <input type="number" step="any" id="priorUpper" class="config-input-sm" placeholder="4.0">
+              </label>
+            </div>
+            <p class="config-hint">제조사·문헌에서 가져온 참고구간을 입력합니다.</p>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-ghost" id="btnReset">초기화</button>
+          <button class="btn btn-primary btn-lg" id="btnAnalyze">
+            분석 실행
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Results -->
+      <section class="step step-results" id="step-results" hidden>
+        <header class="step-header">
+          <div class="step-number">04</div>
+          <div>
+            <h2 class="step-title">분석 결과</h2>
+            <p class="step-subtitle" id="resultSubtitle">CLSI EP28-A3c 준수 리포트</p>
+          </div>
+          <button class="btn btn-outline" id="btnDownload">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            리포트 다운로드
+          </button>
+        </header>
+
+        <!-- Headline RI card -->
+        <div class="result-headline" id="resultHeadline"></div>
+
+        <!-- Result blocks -->
+        <div class="result-grid">
+          <div class="result-block result-block-wide">
+            <div class="block-head">
+              <h3 class="block-title">분포</h3>
+              <span class="block-note" id="chartNote">히스토그램 · 참고한계 표시</span>
+            </div>
+            <div class="chart-wrap"><canvas id="histChart"></canvas></div>
+          </div>
+
+          <div class="result-block">
+            <div class="block-head">
+              <h3 class="block-title">요약 통계</h3>
+            </div>
+            <dl class="summary-list" id="summaryList"></dl>
+          </div>
+
+          <div class="result-block">
+            <div class="block-head">
+              <h3 class="block-title">이상치 & 필터</h3>
+            </div>
+            <div id="outlierBlock"></div>
+          </div>
+
+          <div class="result-block result-block-wide" id="partitionBlock" hidden>
+            <div class="block-head">
+              <h3 class="block-title">분할 분석</h3>
+              <span class="block-note">Harris-Boyd 기반</span>
+            </div>
+            <div id="partitionContent"></div>
+          </div>
+
+          <div class="result-block result-block-wide" id="verifyBlock" hidden>
+            <div class="block-head">
+              <h3 class="block-title">검증 결과</h3>
+              <span class="block-note">이항검정</span>
+            </div>
+            <div id="verifyContent"></div>
+          </div>
+
+          <div class="result-block result-block-wide">
+            <div class="block-head">
+              <h3 class="block-title">방법론 & 해석 노트</h3>
+            </div>
+            <div class="method-notes" id="methodNotes"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">About this tool</p>
+          <h2 class="about-title">가이드라인에 충실한, 실무용 분석 도구</h2>
+          <p class="about-desc">
+            이 도구는 <strong>CLSI EP28-A3c</strong>(2008, 2010·2016 재승인)의 권장 절차를 구현합니다.
+            단, 임상 의사결정에 사용하기 전 반드시 자격 있는 임상검사 전문가의 검토를 거쳐야 합니다.
+          </p>
+        </div>
+        <div class="about-refs">
+          <h3 class="refs-title">참고 문헌</h3>
+          <ul class="refs-list">
+            <li>CLSI EP28-A3c — Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory (2010)</li>
+            <li>Horn PS et al. — A robust approach to reference interval estimation and evaluation. Clin Chem 1998;44:622–31</li>
+            <li>Reed AH, Wu GT. — Evaluation of a transformation method for estimating reference intervals. Clin Chem 1974;20:576–81</li>
+            <li>Harris EK, Boyd JC. — On dividing reference data into subgroups. Clin Chem 1990;36:265–70</li>
+            <li>Hoffmann RG. — Statistics in the practice of medicine. JAMA 1963;185:864–73</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>Reference Interval Studio · 브라우저 내 분석 · 데이터가 서버로 전송되지 않습니다</div>
+    <div class="footer-meta">CLSI EP28-A3c 준수 · 2026</div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/pdfjs-worker.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
